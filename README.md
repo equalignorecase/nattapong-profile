@@ -2,6 +2,11 @@
 
 เว็บพอร์ตโฟลิโอส่วนตัว พัฒนาด้วย **Astro 7**, **TypeScript** และ **Tailwind CSS** เน้นความเร็วสูงแบบ Static Site Generation (SSG) หน้าแรกเป็นคอลัมน์เดียวแบบ modern minimal เปิดเป็นโหมดสว่างก่อน และสลับโหมดมืดได้
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp">
+  <img src="docs/images/home-light.webp" alt="หน้าแรกของเว็บ แสดงชื่อ นัฐพงษ์ นาคอ่วม ตำแหน่ง Full-Stack Developer และปุ่มส่งอีเมลกับ GitHub" width="100%">
+</picture>
+
 ---
 
 ## จุดเด่นของโปรเจกต์ (Key Features)
