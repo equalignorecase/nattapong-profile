@@ -2,9 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nattapong-profile.vercel.app/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://nattapong-profile.vercel.app/projects/donate-project/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nattapong-profile.vercel.app/projects/laijai/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nattapong-profile.vercel.app/projects/valotrack-bot/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nattapong-profile.vercel.app/projects/kinglotto/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
 </urlset>
-

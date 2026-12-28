@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import TechIcon from './TechIcon.astro';
+import TechList from './TechList.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** แถวแรกเปิดไว้ให้เห็นภาพผลงานทันที */
+  open?: boolean;
+}
+
+const { project, open = false } = Astro.props;
+const { data } = project;
+---
+
+<details class="project" open={open}>
+  <summary>
+    <h3>{data.name}</h3>
+    <p>{data.tagline}</p>
+    <span class="project-tech">
+      {data.mainTech.map((tech) => <span title={tech}><TechIcon name={tech} size={20} /></span>)}
+      <span class="sr-only">ใช้ {data.mainTech.join(', ')}</span>
+    </span>
+    <Icon name="plus" />
+  </summary>
+  <div class="project-body">
+    {data.cover && (
+      <Image
+        src={data.cover}
+        alt={data.coverAlt ?? ''}
+        widths={[480, 880, 1200, 1600].filter((width) => width <= data.cover!.width)}
+        sizes="(max-width: 923px) calc(100vw - 44px), 880px"
+        quality={82}
+        loading={open ? 'eager' : 'lazy'}
+        fetchpriority={open ? 'high' : undefined}
+        decoding="async"
+      />
+    )}
+    <p>{data.summary}</p>
+    <TechList items={data.mainTech} />
+    <div class="actions">
+      {data.liveUrl && (
+        <a class="btn" href={data.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`ดูเว็บจริง ${data.name}`}>
+          ดูเว็บจริง<Icon name="arrow-up-right" />
+        </a>
+      )}
+      <a
+        class:list={['btn', data.liveUrl && 'btn-text']}
+        href={`/projects/${project.id}/`}
+        aria-label={`อ่านรายละเอียด ${data.name}`}
+      >
+        อ่านรายละเอียด
+      </a>
+      {data.repoUrl && (
+        <a class="btn btn-text" href={data.repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`ดูโค้ด ${data.name}`}>
+          ดูโค้ด<Icon name="arrow-up-right" />
+        </a>
+      )}
+    </div>
+  </div>
+</details>

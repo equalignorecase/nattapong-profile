@@ -1,637 +1,184 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Icon from "../components/Icon.astro";
-import TechIcon from "../components/TechIcon.astro";
-import CertificateModal from "../components/CertificateModal.astro";
-import NetworkMesh from "../components/NetworkMesh.astro";
-import { profileData } from "../data/profile";
-import { getCollection } from "astro:content";
-import { fetchGitHubRepoStats } from "../utils/github";
-const gitHubStats = await fetchGitHubRepoStats("equalignorecase");
-const allProjects = (await getCollection("projects")).sort(
+import { getImage, Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CertificateModal from '../components/CertificateModal.astro';
+import Icon from '../components/Icon.astro';
+import TechIcon from '../components/TechIcon.astro';
+import TechList from '../components/TechList.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import { profileData } from '../data/profile';
+import heroBackground from '../assets/hero/white-shapes.jpg';
+
+const projects = (await getCollection('projects', ({ data }) => data.featured)).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const featuredProjects = allProjects.filter((p) => p.data.featured);
-const hasResume = Boolean(profileData.resumeUrl);
-const educationList = profileData.education.filter(
-  (e) => !e.category || e.category === "education",
+
+const previews = await Promise.all(
+  projects.map((project) => project.data.cover && getImage({ src: project.data.cover, width: 640, format: 'webp' })),
 );
-const competitionList = profileData.education.filter(
-  (e) => e.category === "competition",
+
+const jobs = profileData.education.filter((item) => item.category === 'experience');
+const studies = profileData.education.filter((item) => item.category === 'education');
+
+const certificateFiles = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/certificates/*.{png,jpg}',
+  { eager: true },
 );
-const certsWithIndex = (profileData.certificates || []).map((cert, index) => ({
-  ...cert,
-  originalIndex: index,
-}));
-const awardCertificates = certsWithIndex.filter(
-  (c) => !c.category || c.category === "award",
+const certificateFile = (name: string) => {
+  const file = certificateFiles[`../assets/certificates/${name}`];
+  if (!file) throw new Error(`ไม่พบรูปเกียรติบัตร: ${name}`);
+  return file.default;
+};
+const certificates = await Promise.all(
+  profileData.certificates.map(async (cert) => {
+    const src = certificateFile(cert.image);
+    const full = await getImage({ src, width: Math.min(1600, src.width), format: 'webp' });
+    const thumb = await getImage({ src, width: 264, format: 'webp' });
+    return { ...cert, image: full.src, thumb };
+  }),
 );
-const trainingCertificates = certsWithIndex.filter(
-  (c) => c.category === "training",
-);
-const totalSkills = profileData.skills.reduce(
-  (sum, group) => sum + group.items.length,
-  0,
-);
-const heroStats = [
-  { value: "3.86", label: "GPAX", caption: "ปวส. เทคโนโลยีสารสนเทศ" },
-  {
-    value: String(awardCertificates.length).padStart(2, "0"),
-    label: "AWARDS",
-    caption: "รางวัลระดับชาติ & ภาคกลาง",
-  },
-  {
-    value: `${String(allProjects.length).padStart(2, "0")}+`,
-    label: "PROJECTS",
-    caption: "ผลงานและระบบที่พัฒนาจริง",
-  },
-  {
-    value: `${totalSkills}+`,
-    label: "TECH STACK",
-    caption: "เครื่องมือ & เทคโนโลยี",
-  },
-];
+// The index is the certificate's place in the viewer, so each thumbnail opens its own page.
+const awards = certificates
+  .map((cert, index) => ({ ...cert, index }))
+  .filter((cert) => cert.category === 'award');
+
+const email = profileData.contacts.find((c) => c.href.startsWith('mailto:'))!;
+const github = profileData.contacts.find((c) => c.label === 'GitHub')!;
 ---
 
 <BaseLayout>
-  <section id="about" class="hero swiss-hero" aria-labelledby="intro-title">
-    <NetworkMesh />
-    <div class="swiss-top-bar">
-      <div class="swiss-top-left font-mono">
-        <span class="swiss-index">01 / PORTFOLIO</span>
+  <div class="stack">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <Image src={heroBackground} alt="" widths={[640, 1280, 1920]} sizes="100vw" quality={92} loading="eager" decoding="async" />
       </div>
-      <div class="swiss-top-right font-mono">
-        <span class="swiss-dot-live" aria-hidden="true"></span>
-        <span class="swiss-status">
-          {profileData.availability.toUpperCase()}
-        </span>
-        <span class="swiss-sep" aria-hidden="true">
-          —
-        </span>
-        <span class="swiss-loc">NAKHON PATHOM, TH</span>
+      <h1 id="intro-title">นัฐพงษ์ นาคอ่วม</h1>
+      <p class="role">Full-Stack Developer <span class="keep">อยู่นครปฐม {profileData.availability}</span></p>
+      <p class="lead">{profileData.bio}</p>
+      <div class="actions">
+        <a class="btn" href={email.href}><Icon name="mail" />ส่งอีเมล</a>
+        {profileData.resumeUrl && (
+          <a class="btn btn-text" href={profileData.resumeUrl} target="_blank" rel="noopener noreferrer">Resume</a>
+        )}
+        <a class="btn btn-text" href={github.href} target="_blank" rel="noopener noreferrer">
+          <TechIcon name="github" size={20} />GitHub
+        </a>
       </div>
-    </div>
+    </section>
 
-    <div class="swiss-split-grid">
-      <div class="swiss-poster-stage">
-        <p
-          class="swiss-label font-mono"
-          data-typing-phrases={JSON.stringify([
-            "FULL-STACK DEVELOPER",
-            "API & BACKEND ENGINEER",
-            "NETWORK & IOT SPECIALIST",
-            "SYSTEMS BUILDER",
-          ])}
-        >
-          <span class="sr-only">
-            FULL-STACK DEVELOPER &amp; SYSTEMS SPECIALIST
-          </span>
-          <span class="typing-text" aria-hidden="true">
-            FULL-STACK DEVELOPER
-          </span>
-          <span class="typing-cursor" aria-hidden="true"></span>
-        </p>
-        <h1 id="intro-title" class="swiss-title">
-          <span class="swiss-title-en">NATTAPONG</span>
-          <span class="swiss-title-en swiss-title-last">NAKAOM</span>
-          <span class="swiss-title-th">นัฐพงษ์ นาคอ่วม</span>
-        </h1>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">ผลงาน</h2>
+      {projects.map((project, index) => <ProjectRow project={project} open={index === 0} />)}
+    </section>
 
-        <p class="swiss-statement">{profileData.bio}</p>
-
-        <div class="swiss-action-bar">
-          <a href="#projects" class="swiss-action-link swiss-primary">
-            <span class="action-text">VIEW PROJECTS</span>
-            <span class="action-arrow" aria-hidden="true">
-              →
-            </span>
-          </a>
-          <a href="#skills" class="swiss-action-link">
-            <span class="action-text">TECH STACK</span>
-            <span class="action-arrow" aria-hidden="true">
-              ↓
-            </span>
-          </a>
-          {hasResume ? (
-            <a
-              href={profileData.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="swiss-action-link"
-            >
-              <span class="action-text">RESUME</span>
-              <span class="action-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-          ) : (
-            <a href="#contact" class="swiss-action-link">
-              <span class="action-text">CONTACT</span>
-              <span class="action-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-          )}
-        </div>
-      </div>
-
-      <div class="swiss-dossier">
-        <dl class="swiss-stats-grid" aria-label="สถิติและข้อมูลสำคัญ">
-          {heroStats.map((stat) => (
-            <div class="swiss-stat-item">
-              <dd class="swiss-stat-value" data-stat-target={stat.value}>
-                {stat.value}
-              </dd>
-              <dt class="swiss-stat-label font-mono">{stat.label}</dt>
-              <dd class="swiss-stat-caption">{stat.caption}</dd>
+    <section id="experience" aria-labelledby="history-title">
+      <h2 id="history-title">ประวัติ</h2>
+      <ol class="rows">
+        {jobs.map((job) => (
+          <li>
+            <span class="period">{job.period}</span>
+            <div>
+              <h3>{job.title}</h3>
+              <p>{job.institution}</p>
+              <p>{job.description}</p>
             </div>
-          ))}
-        </dl>
+          </li>
+        ))}
+        {studies.map((study) => (
+          <li>
+            <span class="period">{study.period}</span>
+            <div>
+              <h3>{study.degree} {study.title.replace('สาขาวิชา', '')} GPAX {study.gpax}</h3>
+              <p>{study.institution}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-        <div class="swiss-highlights-block">
-          <div class="swiss-highlights-head font-mono">
-            <span>KEY HIGHLIGHTS</span>
-            <span class="swiss-highlights-count">
-              01 — {String(profileData.highlights.length).padStart(2, "0")}
-            </span>
-          </div>
-          <ol class="swiss-highlights-grid">
-            {profileData.highlights.map((item, idx) => (
-              <li class="swiss-highlight-item">
-                <span class="swiss-highlight-num font-mono">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <span class="swiss-highlight-text">{item}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="skills" aria-labelledby="skills-title">
-    <div class="section-header">
-      <h2 id="skills-title" class="section-title">
-        ทักษะและเครื่องมือ
-      </h2>
-      <span class="meta font-mono">Tech Stack</span>
-    </div>
-    <div class="skills-grid">
-      {profileData.skills.map((group) => (
-        <div class="skill-group">
-          <h3>{group.category}</h3>
-          <ul>
-            {group.items.map((skill) => (
-              <li>
-                <span class="skill-name">
-                  <TechIcon name={skill} size={18} />
-                  <span>{skill}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </section>
-  <section id="education" aria-labelledby="education-title">
-    <div class="section-header">
-      <h2 id="education-title" class="section-title">
-        การศึกษาและการอบรม
-      </h2>
-      <span class="meta font-mono">Education & Competitions</span>
-    </div>
-    <div class="education-columns">
-      <div class="education-col">
-        <div class="education-col-header">
-          <h3 class="education-col-title">การศึกษาและประสบการณ์</h3>
-          <span class="meta font-mono">{educationList.length} รายการ</span>
-        </div>
-        <div class="education-compact-list">
-          {educationList.map((edu) => (
-            <article class="education-compact-card">
-              <div class="education-compact-top">
-                <span class="institution" title={edu.institution}>
-                  {edu.institution}
-                </span>
-                <span class="meta font-mono">{edu.period}</span>
-              </div>
-              <h4 class="education-compact-title">
-                {"link" in edu && edu.link ? (
-                  <a href={edu.link} target="_blank" rel="noopener noreferrer">
-                    {edu.title}
-                    <Icon name="arrow-up-right" />
-                  </a>
-                ) : (
-                  edu.title
-                )}
-              </h4>
-              <p class="education-compact-desc">{edu.description}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+    <section id="awards" aria-labelledby="awards-title">
+      <h2 id="awards-title">รางวัล</h2>
+      <ol class="rows award-rows">
+        {awards.map((award) => (
+          <li>
+            <span class="period">{award.date}</span>
+            <div>
+              <h3>{award.title.replace(/[()]/g, '')}</h3>
+              <p>{award.skill} {award.issuer}</p>
+            </div>
+            <button
+              type="button"
+              class="award-thumb"
+              data-cert-open={award.index}
+              aria-haspopup="dialog"
+              aria-label={`ดูเกียรติบัตร ${award.title} ปี ${award.date}`}
+            >
+              <img src={award.thumb.src} alt="" width={award.thumb.attributes.width} height={award.thumb.attributes.height} loading="lazy" decoding="async" />
+            </button>
+          </li>
+        ))}
+      </ol>
+      <button type="button" class="btn btn-quiet" data-cert-open="0" aria-haspopup="dialog">
+        ดูเกียรติบัตร {certificates.length} ใบ
+      </button>
+    </section>
 
-      <div class="education-col">
-        <div class="education-col-header">
-          <h3 class="education-col-title">การแข่งขันและการอบรม</h3>
-          <span class="meta font-mono">{competitionList.length} รายการ</span>
-        </div>
-        <div class="education-compact-list">
-          {competitionList.map((edu) => (
-            <article class="education-compact-card">
-              <div class="education-compact-top">
-                <span class="institution" title={edu.institution}>
-                  {edu.institution}
-                </span>
-                <span class="meta font-mono">{edu.period}</span>
-              </div>
-              <h4 class="education-compact-title">
-                {"link" in edu && edu.link ? (
-                  <a href={edu.link} target="_blank" rel="noopener noreferrer">
-                    {edu.title}
-                    <Icon name="arrow-up-right" />
-                  </a>
-                ) : (
-                  edu.title
-                )}
-              </h4>
-              <p class="education-compact-desc">{edu.description}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </div>
-
-    {profileData.certificates && profileData.certificates.length > 0 && (
-      <div id="certificates" class="certificates-wrapper">
-        <div class="certificates-header">
+    <section aria-labelledby="skills-title">
+      <h2 id="skills-title">เทคโนโลยีที่ใช้</h2>
+      <dl class="rows skill-rows">
+        {profileData.skills.map((group) => (
           <div>
-            <h3 id="certificates-title" class="certificates-title">
-              เกียรติบัตรและผลงานการแข่งขัน
-            </h3>
-            <p class="certificates-subtitle">
-              รางวัลการแข่งขันทักษะวิชาชีพระดับชาติ/ภาคกลาง และวุฒิบัตรการอบรม
-            </p>
+            <dt>{group.category}</dt>
+            <dd><TechList items={group.items} /></dd>
           </div>
-          <div class="cert-tabs" role="group" aria-label="หมวดหมู่เกียรติบัตร">
-            <button
-              type="button"
-              id="tab-btn-award"
-              class="cert-tab-btn is-active"
-              aria-pressed="true"
-              data-tab-target="award"
-            >
-              <span>รางวัลการแข่งขัน</span>
-              <span class="cert-tab-count font-mono">
-                {awardCertificates.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              id="tab-btn-training"
-              class="cert-tab-btn"
-              aria-pressed="false"
-              data-tab-target="training"
-            >
-              <span>วุฒิบัตรการอบรม</span>
-              <span class="cert-tab-count font-mono">
-                {trainingCertificates.length}
-              </span>
-            </button>
-          </div>
-        </div>
+        ))}
+      </dl>
+    </section>
 
-        <div
-          id="cert-panel-award"
-          class="certificates-grid cert-tab-panel is-active"
-          aria-labelledby="tab-btn-award"
-        >
-          {awardCertificates.map((cert) => (
-            <button
-              type="button"
-              class="certificate-card"
-              data-cert-index={cert.originalIndex}
-              title={`${cert.title} - คลิกเพื่อดูรูปขนาดเต็ม`}
-              aria-haspopup="dialog"
-            >
-              <div class="certificate-thumb-wrap">
-                <img
-                  src={cert.image}
-                  alt={cert.title}
-                  width="400"
-                  height="275"
-                  loading="lazy"
-                  decoding="async"
-                  class="certificate-thumb"
-                />
-                <span class="certificate-zoom-badge">
-                  <Icon name="arrow-up-right" />
-                  <span>ดูรูปเต็ม</span>
-                </span>
-              </div>
-              <div class="certificate-info">
-                <div class="certificate-meta">
-                  <span class="certificate-issuer">{cert.issuer}</span>
-                  <span class="certificate-year font-mono">{cert.date}</span>
-                </div>
-                <h4 class="certificate-name">{cert.title}</h4>
-                <p class="certificate-desc">{cert.description}</p>
-              </div>
-            </button>
-          ))}
-        </div>
-
-        <div
-          id="cert-panel-training"
-          class="certificates-grid cert-tab-panel"
-          aria-labelledby="tab-btn-training"
-          hidden
-        >
-          {trainingCertificates.map((cert) => (
-            <button
-              type="button"
-              class="certificate-card"
-              data-cert-index={cert.originalIndex}
-              title={`${cert.title} - คลิกเพื่อดูรูปขนาดเต็ม`}
-              aria-haspopup="dialog"
-            >
-              <div class="certificate-thumb-wrap">
-                <img
-                  src={cert.image}
-                  alt={cert.title}
-                  width="400"
-                  height="275"
-                  loading="lazy"
-                  decoding="async"
-                  class="certificate-thumb"
-                />
-                <span class="certificate-zoom-badge">
-                  <Icon name="arrow-up-right" />
-                  <span>ดูรูปเต็ม</span>
-                </span>
-              </div>
-              <div class="certificate-info">
-                <div class="certificate-meta">
-                  <span class="certificate-issuer">{cert.issuer}</span>
-                  <span class="certificate-year font-mono">{cert.date}</span>
-                </div>
-                <h4 class="certificate-name">{cert.title}</h4>
-                <p class="certificate-desc">{cert.description}</p>
-              </div>
-            </button>
-          ))}
-        </div>
-
-        <CertificateModal certificates={profileData.certificates} />
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">ติดต่อ</h2>
+      <p class="muted">สนใจร่วมงาน นัดสัมภาษณ์ หรือสอบถามเกี่ยวกับผลงาน</p>
+      <a class="contact-email" href={email.href}>{email.value}</a>
+      <div class="actions">
+        <button type="button" class="btn btn-quiet" data-copy={email.value}>
+          <Icon name="copy" /><span role="status">คัดลอกอีเมล</span>
+        </button>
+        <a class="btn btn-text" href={github.href} target="_blank" rel="noopener noreferrer">
+          <TechIcon name="github" size={20} />ผลงานอื่นบน GitHub
+        </a>
       </div>
-    )}
-  </section>
-  <section id="projects" aria-labelledby="projects-title">
-    <div class="section-header">
-      <h2 id="projects-title" class="section-title">
-        ผลงานเด่น
-      </h2>
-      <span class="meta font-mono">{featuredProjects.length} featured</span>
-    </div>
-    <div class="project-grid">
-      {featuredProjects.map((project, index) => (
-        <article
-          id={`project-${project.id}`}
-          class={`project-card ${index === 0 ? "project-card-featured" : ""}`}
-          aria-labelledby={`project-title-${project.id}`}
-        >
-          <div class="project-card-header">
-            <div class="project-card-meta">
-              <span class="project-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span class="meta font-mono">{project.data.year}</span>
-            </div>
-            <span class="project-role-badge">{project.data.role}</span>
-          </div>
-          <div class="project-body">
-            <h3 id={`project-title-${project.id}`}>{project.data.name}</h3>
-            <p class="project-summary">{project.data.summary}</p>
-            <ul class="tech-list" aria-label="เทคโนโลยีที่ใช้">
-              {project.data.techStack.map((tech) => (
-                <li class="tech-badge">
-                  <TechIcon name={tech} size={14} />
-                  <span>{tech}</span>
-                </li>
-              ))}
-            </ul>
-            <div class="project-actions">
-              {project.data.repoUrl && (
-                <div class="project-links-wrap">
-                  <a
-                    class="button button-secondary project-github-btn"
-                    href={project.data.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <TechIcon name="github" size={16} />
-                    <span>ดูโค้ดบน GitHub</span>
-                    <Icon name="arrow-up-right" />
-                  </a>
+    </section>
+  </div>
 
-                  {(() => {
-                    const repoName =
-                      project.data.repoUrl
-                        .replace(/\/$/, "")
-                        .split("/")
-                        .pop()
-                        ?.toLowerCase() || "";
-                    const stats = gitHubStats[repoName] || {
-                      stars: 0,
-                      forks: 0,
-                    };
-                    return (
-                      <div
-                        class="github-stats-bar"
-                        title={`สถิติสดจาก GitHub (${repoName})`}
-                      >
-                        <span
-                          class="github-stat-pill"
-                          title={`${stats.stars} Stars บน GitHub`}
-                        >
-                          <Icon name="star" />
-                          <span class="font-mono">{stats.stars}</span>
-                        </span>
-                        <span
-                          class="github-stat-pill"
-                          title={`${stats.forks} Forks บน GitHub`}
-                        >
-                          <Icon name="fork" />
-                          <span class="font-mono">{stats.forks}</span>
-                        </span>
-                      </div>
-                    );
-                  })()}
-                </div>
-              )}
-            </div>
-          </div>
-        </article>
-      ))}
+  <div class="preview" aria-hidden="true">
+    <div class="preview-strip">
+      {previews.map((image) => <div>{image && <img src={image.src} alt="" width="640" height="400" loading="lazy" decoding="async" />}</div>)}
     </div>
-    <div class="projects-more-cta">
-      <a
-        href="https://github.com/equalignorecase?tab=repositories"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="button button-secondary"
-      >
-        <TechIcon name="github" size={16} />
-        <span>ดูโปรเจกต์ทั้งหมดบน GitHub ({allProjects.length})</span>
-        <Icon name="arrow-up-right" />
-      </a>
-    </div>
-  </section>
-  <section id="contact" class="contact-section" aria-labelledby="contact-title">
-    <div class="contact-intro">
-      <h2 id="contact-title" class="section-title">
-        ช่องทางติดต่อ
-      </h2>
-      <p>
-        สนใจร่วมงาน นัดสัมภาษณ์
-        <br />
-        หรือสอบถามเกี่ยวกับผลงาน
-      </p>
-    </div>
-    <div class="contact-list">
-      {profileData.contacts.map((contact) => {
-        const isEmail = contact.href.startsWith("mailto:");
-        return isEmail ? (
-          <div class="contact-item contact-item-copyable">
-            <span class="contact-label">{contact.label}</span>
-            <a
-              href={contact.href}
-              class="contact-value font-mono"
-              title="คลิกเพื่อส่งอีเมล"
-            >
-              {contact.value}
-            </a>
-            <button
-              type="button"
-              class="contact-copy-btn"
-              data-copy-text={contact.value}
-              aria-label="คัดลอกอีเมล"
-              title="คัดลอกอีเมลลงคลิปบอร์ด"
-            >
-              <span class="copy-icon-default">
-                <Icon name="copy" />
-              </span>
-              <span class="copy-icon-checked" hidden>
-                <Icon name="check" />
-              </span>
-              <span class="copy-toast" role="status" aria-live="polite">
-                คัดลอกแล้ว!
-              </span>
-            </button>
-          </div>
-        ) : (
-          <a
-            href={contact.href}
-            class="contact-item"
-            target={contact.href.startsWith("http") ? "_blank" : undefined}
-            rel={
-              contact.href.startsWith("http")
-                ? "noopener noreferrer"
-                : undefined
-            }
-          >
-            <span class="contact-label">{contact.label}</span>
-            <span class="contact-value">{contact.value}</span>
-            <span class="contact-icon">
-              <Icon name="arrow-up-right" />
-            </span>
-          </a>
-        );
-      })}
-    </div>
-  </section>
+  </div>
+
+  <CertificateModal certificates={certificates.map(({ thumb, ...cert }) => cert)} />
+
   <script>
-    import { initNetworkMesh } from "../scripts/network-mesh.js";
-    import { initTypingEffect } from "../scripts/typing-effect.js";
-    import { initStatsCounter } from "../scripts/stats-counter.js";
+    import { initNameWave } from '../scripts/name-wave';
+    import { initProjectPreview } from '../scripts/project-preview';
 
-    function initCertTabs() {
-      const tabBtns =
-        document.querySelectorAll<HTMLButtonElement>(".cert-tab-btn");
-      const tabPanels =
-        document.querySelectorAll<HTMLElement>(".cert-tab-panel");
+    initNameWave(document.querySelector<HTMLElement>('#intro-title')!);
+    initProjectPreview(document.querySelector<HTMLElement>('.preview')!);
 
-      tabBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-tab-target");
-          tabBtns.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("is-active", active);
-            b.setAttribute("aria-pressed", String(active));
-          });
-          tabPanels.forEach((panel) => {
-            const match = panel.id === `cert-panel-${target}`;
-            panel.classList.toggle("is-active", match);
-            if (match) {
-              panel.removeAttribute("hidden");
-              panel
-                .querySelectorAll(".certificate-card")
-                .forEach((c) => c.classList.add("is-revealed"));
-            } else {
-              panel.setAttribute("hidden", "");
-            }
-          });
-        });
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+      const label = button.querySelector('span')!;
+      const original = label.textContent;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy!);
+          label.textContent = 'คัดลอกแล้ว';
+        } catch {
+          label.textContent = 'คัดลอกไม่ได้ กดค้างที่อีเมลแทน';
+        }
+        setTimeout(() => { label.textContent = original; }, 2400);
       });
-    }
-
-    function initCopyEmail() {
-      document
-        .querySelectorAll<HTMLButtonElement>(".contact-copy-btn")
-        .forEach((btn) => {
-          btn.addEventListener("click", async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const text = btn.getAttribute("data-copy-text");
-            if (!text) return;
-            try {
-              await navigator.clipboard.writeText(text);
-              const def = btn.querySelector(
-                ".copy-icon-default",
-              ) as HTMLElement;
-              const chk = btn.querySelector(
-                ".copy-icon-checked",
-              ) as HTMLElement;
-              if (def && chk) {
-                def.hidden = true;
-                chk.hidden = false;
-                btn.classList.add("is-copied");
-                setTimeout(() => {
-                  def.hidden = false;
-                  chk.hidden = true;
-                  btn.classList.remove("is-copied");
-                }, 2000);
-              }
-            } catch (err) {
-              console.error("Clipboard copy failed:", err);
-            }
-          });
-        });
-    }
-
-    function initInteractiveFeatures() {
-      initNetworkMesh();
-      initTypingEffect();
-      initStatsCounter();
-      initCertTabs();
-      initCopyEmail();
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initInteractiveFeatures);
-    } else {
-      initInteractiveFeatures();
-    }
+    });
   </script>
 </BaseLayout>

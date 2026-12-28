@@ -11,12 +11,12 @@
 
 ## ผลงานจาก GitHub
 
-- [x] นำ Donate Project, Laijai, ValoTracker, March Coffee Dashboard, TrueMoney Voucher API, Nattapong Profile และ Basic Web มาแสดง
+- [x] นำ Donate Project, Laijai, ValoTracker, KingLotto, TrueMoney Voucher API, Nattapong Profile และ Basic Web มาแสดง
 - [x] ใช้ repo URLs จริงและ homepage ตาม metadata
 - [x] แทน TaskFlow/FinTrack/DevNotes โดยเก็บตัวอย่างเดิมไว้ใน docs/archive/sample-projects/
 - [ ] ตรวจว่า deployment URLs ยังใช้งานได้ และฟีเจอร์ที่ deploy ตรงกับ source ปัจจุบัน
 - [ ] เติมบทบาท/ความรับผิดชอบของตนเองเมื่อพร้อมยืนยัน
-- [ ] เพิ่มภาพหน้าจอจริงเมื่อมี
+- [x] เพิ่มภาพหน้าจอจริงเมื่อมี (ValoTracker ใช้ภาพจากข้อมูลสมมติ)
 - [ ] เพิ่มผลทดสอบหรือผลลัพธ์ที่วัดได้เมื่อมีหลักฐาน
 
 ดูแหล่งข้อมูลและข้อจำกัดที่ docs/github-project-sources.md

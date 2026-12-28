@@ -8,7 +8,10 @@ export interface EducationItem {
   title: string;
   institution: string;
   description: string;
-  category?: 'education' | 'competition';
+  category: 'education' | 'experience';
+  /** ระดับการศึกษา เช่น ปวส. ใช้กับ education เท่านั้น */
+  degree?: string;
+  gpax?: string;
   link?: string;
 }
 
@@ -24,8 +27,11 @@ export interface CertificateItem {
   issuer: string;
   date: string;
   description: string;
+  /** File name in src/assets/certificates */
   image: string;
   category?: 'award' | 'training';
+  /** ทักษะที่แข่ง ใช้กับ award เท่านั้น */
+  skill?: string;
 }
 
 export const profileData = {
@@ -33,7 +39,7 @@ export const profileData = {
   handle: '@equalignorecase',
   role: 'Web Developer / Full-Stack Developer',
   location: 'Nakhon Pathom, Thailand',
-  availability: 'Available for Work',
+  availability: 'พร้อมร่วมงาน',
   // Add '/resume.pdf' after placing the real PDF in public/, or use its hosted URL.
   resumeUrl: '',
   bio: 'มุ่งมั่นพัฒนาเว็บแอปพลิเคชันและ API ประสิทธิภาพสูงด้วย Next.js, React, TypeScript และ Python พร้อมทักษะด้านระบบเครือข่ายและ IoT',
@@ -43,35 +49,45 @@ export const profileData = {
     'ผลการเรียนยอดเยี่ยม GPAX 3.86 (ปวส.) และ 3.81 (ปวช.) สาขาวิชาเทคโนโลยีสารสนเทศ',
     'มีประสบการณ์จริงด้าน Web Developer & IT Technical ในองค์กร (Masaru Marketing)',
   ],
+  // แสดงเป็นโลโก้บนหน้าแรก ตัวที่ใช้ในผลงานอยู่หน้าสุดของแต่ละกลุ่ม
+  // จำนวนต่อกลุ่มหารสี่ลงตัว เพื่อให้เต็มแถวทั้งจอกว้าง 4 คอลัมน์และจอแคบ 2 คอลัมน์
   skills: [
     {
-      category: 'Programming Languages',
-      items: ['TypeScript', 'JavaScript', 'Python', 'C++', 'Java', 'PHP'],
+      category: 'Languages',
+      items: ['TypeScript', 'Python', 'JavaScript', 'HTML5', 'CSS3', 'PHP', 'Java', 'C++'],
     },
     {
-      category: 'Frontend Development',
-      items: ['Astro', 'Next.js', 'React', 'Vue.js', 'Tailwind CSS', 'HTML5', 'CSS3', 'Three.js'],
+      category: 'Frameworks & Libraries',
+      items: [
+        'Next.js', 'React', 'Tailwind CSS', 'Astro',
+        'FastAPI', 'Drizzle ORM', 'Zod', 'Vue.js',
+        'Three.js', 'Express.js', 'Flask', 'Prisma',
+      ],
     },
     {
-      category: 'Backend & Databases',
-      items: ['Express.js', 'FastAPI', 'Flask', 'MySQL', 'MongoDB', 'SQLite', 'Supabase', 'Prisma'],
+      category: 'Databases & Cloud',
+      items: ['PostgreSQL', 'Supabase', 'Firebase', 'SQLite', 'MySQL', 'MongoDB', 'AWS', 'Google Cloud'],
     },
     {
-      category: 'Cloud & Tools',
-      items: ['Docker', 'AWS', 'Google Cloud', 'Vercel', 'Git', 'GitHub', 'Figma'],
+      category: 'Tools',
+      items: ['Git', 'GitHub', 'GitHub Actions', 'Vercel', 'Vitest', 'Gemini', 'Docker', 'Figma'],
     },
   ] satisfies SkillGroup[],
   education: [
     {
       period: '2567 — 2568',
-      title: 'สาขาวิชาเทคโนโลยีสารสนเทศ (ปวส.) • GPAX: 3.86',
+      title: 'สาขาวิชาเทคโนโลยีสารสนเทศ',
+      degree: 'ปวส.',
+      gpax: '3.86',
       institution: 'วิทยาลัยอาชีวศึกษานครปฐม',
       description: 'ศึกษาการพัฒนาเว็บแอปพลิเคชันขั้นสูง สถาปัตยกรรมระบบเครือข่าย และการจัดการฐานข้อมูล',
       category: 'education',
     },
     {
       period: '2564 — 2566',
-      title: 'สาขาวิชาเทคโนโลยีสารสนเทศ (ปวช.) • GPAX: 3.81',
+      title: 'สาขาวิชาเทคโนโลยีสารสนเทศ',
+      degree: 'ปวช.',
+      gpax: '3.81',
       institution: 'วิทยาลัยอาชีวศึกษานครปฐม',
       description: 'ศึกษาพื้นฐานการเขียนโปรแกรมคอมพิวเตอร์ การจัดการฐานข้อมูล และระบบเครือข่ายเบื้องต้น',
       category: 'education',
@@ -81,35 +97,7 @@ export const profileData = {
       title: 'Web Developer & IT Support',
       institution: 'Masaru Marketing',
       description: 'ดูแลและพัฒนาเว็บไซต์ รวมถึงงานด้านเทคนิคและการจัดการโครงสร้างพื้นฐานระบบไอทีในองค์กร',
-      category: 'education',
-    },
-    {
-      period: '2567',
-      title: 'รองชนะเลิศอันดับ 3 การแข่งขันทักษะเทคโนโลยีเครือข่ายระดับชาติ (เหรียญทอง)',
-      institution: 'การแข่งขันทักษะวิชาชีพ ระดับชาติ ณ วิทยาลัยเทคนิคตรัง',
-      description: 'การแข่งขันทักษะวิชาชีพ ทักษะเทคโนโลยีเครือข่าย ประจำปีการศึกษา 2567 มาตรฐานเหรียญทอง',
-      category: 'competition',
-    },
-    {
-      period: '2567',
-      title: 'รองชนะเลิศอันดับ 1 การแข่งขันทักษะเทคโนโลยีเครือข่ายระดับภาคกลาง (เหรียญทอง)',
-      institution: 'การแข่งขันทักษะวิชาชีพ ระดับภาคกลาง ณ วิทยาลัยเทคนิคพระนครศรีอยุธยา',
-      description: 'การแข่งขันทักษะวิชาชีพ ทักษะเทคโนโลยีเครือข่าย ประจำปีการศึกษา 2567 มาตรฐานเหรียญทอง',
-      category: 'competition',
-    },
-    {
-      period: '2567',
-      title: 'รองชนะเลิศอันดับ 2 การแข่งขันทักษะเทคโนโลยีเครือข่ายระดับภาคกลาง (เหรียญเงิน)',
-      institution: 'การแข่งขันทักษะวิชาชีพ ระดับภาคกลาง ณ วิทยาลัยเทคนิคสุพรรณบุรี',
-      description: 'การแข่งขันทักษะวิชาชีพ ทักษะเทคโนโลยีเครือข่าย ประจำปีการศึกษา 2567 มาตรฐานเหรียญเงิน',
-      category: 'competition',
-    },
-    {
-      period: '2567',
-      title: 'อบรมโครงการพัฒนาทักษะวิชาชีพขั้นสูง (IoT & Embedded Systems)',
-      institution: 'Cisco Networking Academy & โครงการพัฒนาทักษะวิชาชีพขั้นสูง',
-      description: 'อบรมการพัฒนาระบบสมองกลฝังตัว นวัตกรรมด้านอิเล็กทรอนิกส์ปัญญาประดิษฐ์ และระบบเครือข่าย',
-      category: 'competition',
+      category: 'experience',
     },
   ] as EducationItem[],
   certificates: [
@@ -119,8 +107,9 @@ export const profileData = {
       issuer: 'มาตรฐานเหรียญทอง',
       date: '2567',
       description: 'การแข่งขันทักษะวิชาชีพ ทักษะเทคโนโลยีเครือข่าย ประจำปีการศึกษา 2567 ณ วิทยาลัยเทคนิคตรัง',
-      image: '/img/certificates/1.png',
+      image: '1.png',
       category: 'award',
+      skill: 'ทักษะเทคโนโลยีเครือข่าย',
     },
     {
       id: 5,
@@ -128,8 +117,9 @@ export const profileData = {
       issuer: 'มาตรฐานเหรียญทอง',
       date: '2567',
       description: 'การแข่งขันทักษะวิชาชีพ ทักษะเทคโนโลยีเครือข่าย ประจำปีการศึกษา 2567 ณ วิทยาลัยเทคนิคพระนครศรีอยุธยา',
-      image: '/img/certificates/5.jpg',
+      image: '5.jpg',
       category: 'award',
+      skill: 'ทักษะเทคโนโลยีเครือข่าย',
     },
     {
       id: 3,
@@ -137,8 +127,9 @@ export const profileData = {
       issuer: 'มาตรฐานเหรียญเงิน',
       date: '2567',
       description: 'รางวัลรองชนะเลิศอันดับ 2 การแข่งขันทักษะวิชาชีพ ทักษะเทคโนโลยีเครือข่าย ประจำปีการศึกษา 2567 ณ วิทยาลัยเทคนิคสุพรรณบุรี',
-      image: '/img/certificates/3.jpg',
+      image: '3.jpg',
       category: 'award',
+      skill: 'ทักษะเทคโนโลยีเครือข่าย',
     },
     {
       id: 2,
@@ -146,8 +137,9 @@ export const profileData = {
       issuer: 'มาตรฐานเหรียญทอง',
       date: '2566',
       description: 'การแข่งขันทักษะวิชาชีพ ทักษะการเขียนโปรแกรมคอมพิวเตอร์ ประจำปีการศึกษา 2566',
-      image: '/img/certificates/2.jpg',
+      image: '2.jpg',
       category: 'award',
+      skill: 'ทักษะการเขียนโปรแกรมคอมพิวเตอร์',
     },
     {
       id: 4,
@@ -155,8 +147,9 @@ export const profileData = {
       issuer: 'มาตรฐานเหรียญเงิน',
       date: '2565',
       description: 'การแข่งขันทักษะวิชาชีพ ทักษะการเขียนโปรแกรมคอมพิวเตอร์ ประจำปีการศึกษา 2565',
-      image: '/img/certificates/4.jpg',
+      image: '4.jpg',
       category: 'award',
+      skill: 'ทักษะการเขียนโปรแกรมคอมพิวเตอร์',
     },
     {
       id: 6,
@@ -164,7 +157,7 @@ export const profileData = {
       issuer: 'การพัฒนาระบบสมองกลฝังตัว',
       date: '2567',
       description: 'อบรมโครงการพัฒนาทักษะวิชาชีพขั้นสูงพร้อมสร้างนวัตกรรมด้านอิเล็กทรอนิกส์ปัญญาประดิษฐ์และข้อมูล หัวข้อ การพัฒนาระบบสมองกลฝังตัว',
-      image: '/img/certificates/6.jpg',
+      image: '6.jpg',
       category: 'training',
     },
     {
@@ -173,7 +166,7 @@ export const profileData = {
       issuer: 'การพัฒนาระบบอินเทอร์เน็ตในทุกสิ่ง (IoT)',
       date: '2567',
       description: 'อบรมโครงการพัฒนาทักษะวิชาชีพขั้นสูงพร้อมสร้างนวัตกรรมด้านอิเล็กทรอนิกส์ปัญญาประดิษฐ์และข้อมูล หัวข้อ การพัฒนาระบบอินเทอร์เน็ตในทุกสิ่ง',
-      image: '/img/certificates/7.jpg',
+      image: '7.jpg',
       category: 'training',
     },
     {
@@ -181,8 +174,8 @@ export const profileData = {
       title: 'อบรมเกี่ยวกับระบบเครือข่าย',
       issuer: 'Cisco Networking Academy',
       date: '2568',
-      description: 'อบรบเกี่ยวกับระบบเครือข่าย Cisco Networking Academy',
-      image: '/img/certificates/8.jpg',
+      description: 'อบรมเกี่ยวกับระบบเครือข่าย Cisco Networking Academy',
+      image: '8.jpg',
       category: 'training',
     },
   ] as CertificateItem[],

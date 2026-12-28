@@ -27,3 +27,10 @@ Seven non-fork project repos are displayed. The equalignorecase/equalignorecase 
 - TrueMoney's website is labeled “ดู API” rather than a frontend demo; no transaction endpoint was invoked.
 - Website URLs come from repo homepage metadata; availability and deployed feature parity were not independently verified.
 - Existing site layout, personal details and skill declarations are unchanged.
+
+## Update 2026-12-28
+
+- KingLotto replaces March Coffee Dashboard as the fourth featured project. Source: [kinglotto](https://github.com/equalignorecase/kinglotto). Evidence read: README.md, src/lib/sync/decide.ts, src/lib/analytics/backtest.ts, tests/, .github/workflows/sync-results.yml.
+- March Coffee's repository and website both returned 404, so its entry moved to docs/archive/march-coffee-dashboard.md. Restore it when both links work.
+- Case studies for the four featured projects were written from source code, READMEs and commit history. Personal role and team size are not stated.
+- The ValoTracker cover was rendered with services/scoreboard.py using made-up player data. The other covers are screenshots of the public websites.

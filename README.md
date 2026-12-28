@@ -1,17 +1,17 @@
 # Nattapong Nakaom — Developer Portfolio
 
-เว็บพอร์ตโฟลิโอส่วนตัว พัฒนาด้วย **Astro 7**, **TypeScript** และ **Tailwind CSS** เน้นความเร็วสูงแบบ Static Site Generation (SSG) พร้อมดีไซน์โทนสี Deep Ink Navy รองรับทั้ง Dark และ Light Mode
+เว็บพอร์ตโฟลิโอส่วนตัว พัฒนาด้วย **Astro 7**, **TypeScript** และ **Tailwind CSS** เน้นความเร็วสูงแบบ Static Site Generation (SSG) หน้าแรกเป็นคอลัมน์เดียวแบบ modern minimal เปิดเป็นโหมดสว่างก่อน และสลับโหมดมืดได้
 
 ---
 
 ## จุดเด่นของโปรเจกต์ (Key Features)
 
 - **Fast & Lightweight (SSG):** ทำงานแบบ Static 100% โหลดเร็ว ไม่มี JavaScript ที่ไม่จำเป็น
-- **GitHub API Integration:** ดึงยอด Stars และ Forks ตอน Build เว็บ ไม่ติด Rate Limit
-- **Certificate Modal & Tabs:** แกลเลอรีเกียรติบัตรพร้อมปุ่มสลับแท็บ และ Lightbox ดูรูปใหญ่ รองรับคีย์บอร์ดและปัดจอมือถือ
-- **Deep Ink Navy Theme:** โหมดมืดสีน้ำเงินเข้มลึก สบายตา และโหมดสว่างโทนสีนุ่มนวล
-- **100% Responsive Design:** ปรับแต่งเลย์เอาต์เฉพาะสำหรับจอมือถือเล็ก (< 380px), แท็บเล็ต iPad (< 900px) และจอเดสก์ท็อป
-- **Dynamic Shrink Navbar:** แถบเมนูด้านบนย่อขนาดอัตโนมัติเมื่อเลื่อนหน้าจอ พร้อมปุ่มแคปซูลไฮไลท์ตำแหน่งปัจจุบัน
+- **Single Column:** หน้าแรกอ่านเหมือนเรซูเม่ กดชื่อผลงานเพื่อเปิดภาพและลิงก์ในหน้าเดิม ใช้ `<details>` ของเบราว์เซอร์โดยไม่พึ่ง JavaScript
+- **หน้ารายละเอียดผลงาน:** ผลงานเด่น 4 งานมีหน้าของตัวเอง เขียนด้วย Markdown
+- **GitHub API Integration:** ดึงจำนวน Stars ตอน Build มาแสดงในหน้ารายละเอียดเมื่อมีมากกว่า 0
+- **Certificate Viewer:** ดูเกียรติบัตรขนาดใหญ่ รองรับคีย์บอร์ดและปัดจอมือถือ
+- **Design System:** สี ตัวอักษร และกติกาการออกแบบอยู่ใน `DESIGN.md`
 
 ---
 
@@ -29,13 +29,18 @@
 
 ```text
 my-profile/
-├── public/
-│   └── img/certificates/    # รูปภาพเกียรติบัตร (1.png - 8.jpg)
+├── public/                  # favicon, og-image, sitemap
 ├── src/
+│   ├── assets/
+│   │   ├── certificates/    # รูปเกียรติบัตรต้นฉบับ (ย่อเป็น WebP ตอนบิลด์)
+│   │   ├── hero/            # ภาพพื้นหลังส่วนแนะนำตัว (CC0)
+│   │   └── projects/        # ภาพหน้าจอผลงาน
 │   ├── components/          # Reusable Astro Components
-│   │   ├── CertificateModal.astro  # Lightbox Modal เกียรติบัตร
+│   │   ├── CertificateModal.astro  # หน้าต่างดูเกียรติบัตร
 │   │   ├── Icon.astro              # ไอคอนทั่วไป (ลูกศร, กากบาท, ดาว, ฯลฯ)
+│   │   ├── ProjectRow.astro        # แถวผลงานที่กดเปิดได้บนหน้าแรก
 │   │   ├── TechIcon.astro          # โลโก้เทคโนโลยี (Astro, React, Python, ฯลฯ)
+│   │   ├── TechList.astro          # รายการเทคโนโลยีพร้อมโลโก้
 │   │   └── ThemeToggle.astro       # ปุ่มสลับโหมด Dark/Light
 │   ├── content/
 │   │   └── projects/        # ข้อมูลผลงานแต่ละชิ้นในรูปแบบ Markdown (.md)
@@ -44,13 +49,16 @@ my-profile/
 │   ├── layouts/
 │   │   └── BaseLayout.astro # Layout หลัก (Header, Nav, Footer, Safe Area)
 │   ├── pages/
-│   │   └── index.astro      # หน้าแรกของเว็บไซต์
-│   ├── scripts/
-│   │   └── page-effects.js  # เอฟเฟกต์พิมพ์ดีด, เลื่อนปรากฏ (Stagger) และ Navbar
+│   │   ├── index.astro      # หน้าแรกของเว็บไซต์
+│   │   └── projects/[id].astro  # หน้า case study ของผลงานเด่น
+│   ├── scripts/             # ลูกเล่นของชื่อและภาพตัวอย่างผลงาน
 │   ├── styles/
 │   │   └── global.css       # ชุดสีตัวแปร และเลย์เอาต์ Responsive ทั้งหมด
 │   └── utils/
 │       └── github.ts        # ดึงสถิติ GitHub API ตอนบิลด์
+├── tests/                   # ตรวจว่าเนื้อหา ภาพ และ sitemap ตรงกัน
+├── DESIGN.md                # ระบบดีไซน์
+├── PRODUCT.md               # กลุ่มเป้าหมายและข้อจำกัด
 ├── package.json
 └── astro.config.mjs
 ```

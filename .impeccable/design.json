@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T07:55:27+00:00",
+  "title": "Design System: Nattapong Nakaom Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "พื้น",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#121214",
+          "#2b2b30",
+          "#3a3a40",
+          "#5d5d66",
+          "#a6a6b0",
+          "#e4e4e8",
+          "#f4f4f6",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "หมึก",
+        "canonical": "#121214",
+        "tonalRamp": [
+          "#121214",
+          "#2b2b30",
+          "#3a3a40",
+          "#5d5d66",
+          "#a6a6b0",
+          "#e4e4e8",
+          "#f4f4f6",
+          "#ffffff"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "เทาข้อความ",
+        "canonical": "#5d5d66",
+        "tonalRamp": [
+          "#121214",
+          "#2b2b30",
+          "#3a3a40",
+          "#5d5d66",
+          "#a6a6b0",
+          "#e4e4e8",
+          "#f4f4f6",
+          "#ffffff"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "เส้น",
+        "canonical": "#e4e4e8",
+        "tonalRamp": [
+          "#121214",
+          "#2b2b30",
+          "#3a3a40",
+          "#5d5d66",
+          "#a6a6b0",
+          "#e4e4e8",
+          "#f4f4f6",
+          "#ffffff"
+        ]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "พื้นปุ่มรอง",
+        "canonical": "#f4f4f6",
+        "tonalRamp": [
+          "#121214",
+          "#2b2b30",
+          "#3a3a40",
+          "#5d5d66",
+          "#a6a6b0",
+          "#e4e4e8",
+          "#f4f4f6",
+          "#ffffff"
+        ]
+      },
+      "quiet-hover": {
+        "role": "neutral",
+        "displayName": "พื้นปุ่มรองตอนชี้",
+        "canonical": "#e8e8ec",
+        "tonalRamp": [
+          "#121214",
+          "#2b2b30",
+          "#3a3a40",
+          "#5d5d66",
+          "#a6a6b0",
+          "#e4e4e8",
+          "#f4f4f6",
+          "#ffffff"
+        ]
+      },
+      "fill": {
+        "role": "primary",
+        "displayName": "พื้นปุ่มหลัก",
+        "canonical": "#121214",
+        "tonalRamp": [
+          "#121214",
+          "#2b2b30",
+          "#3a3a40",
+          "#5d5d66",
+          "#a6a6b0",
+          "#e4e4e8",
+          "#f4f4f6",
+          "#ffffff"
+        ]
+      },
+      "fill-hover": {
+        "role": "primary",
+        "displayName": "พื้นปุ่มหลักตอนชี้",
+        "canonical": "#3a3a40",
+        "tonalRamp": [
+          "#121214",
+          "#2b2b30",
+          "#3a3a40",
+          "#5d5d66",
+          "#a6a6b0",
+          "#e4e4e8",
+          "#f4f4f6",
+          "#ffffff"
+        ]
+      },
+      "on-fill": {
+        "role": "neutral",
+        "displayName": "ตัวอักษรบนปุ่มหลัก",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#121214",
+          "#2b2b30",
+          "#3a3a40",
+          "#5d5d66",
+          "#a6a6b0",
+          "#e4e4e8",
+          "#f4f4f6",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "ชื่อเจ้าของเว็บและชื่อผลงาน"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "หัวข้อในบทความ"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "หัวข้อส่วนและชื่อผลงานในรายการ"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "ข้อความทั่วไป"
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu",
+        "value": "0 16px 40px rgb(18 18 20 / 0.14)",
+        "purpose": "เมนูมือถือเท่านั้น"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "แถวผลงานเปิดออก 0.45s ภาพตัวอย่างโผล่ 0.4s และเลื่อนเปลี่ยนงาน 0.5s"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "639px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "การกระทำหลักของกลุ่ม",
+      "html": "<button class=\"ds-primary\">ส่งอีเมล</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:24px;font:600 16px/1.7 'Noto Sans Thai',system-ui,sans-serif;cursor:pointer;transition:background-color .2s,transform .2s;background:#121214;color:#fff}.ds-primary:hover{background:#3a3a40}.ds-primary:active{transform:scale(.97)}.ds-primary:focus-visible{outline:3px solid #121214;outline-offset:4px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "การกระทำรอง",
+      "html": "<button class=\"ds-quiet\">ดูเกียรติบัตร 8 ใบ</button>",
+      "css": ".ds-quiet{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:24px;font:600 16px/1.7 'Noto Sans Thai',system-ui,sans-serif;cursor:pointer;transition:background-color .2s,transform .2s;background:#f4f4f6;color:#121214}.ds-quiet:hover{background:#e8e8ec}.ds-quiet:active{transform:scale(.97)}.ds-quiet:focus-visible{outline:3px solid #121214;outline-offset:4px}"
+    },
+    {
+      "name": "Project Row",
+      "kind": "custom",
+      "description": "แถวผลงานที่กดเปิดได้",
+      "html": "<details class=\"ds-row\"><summary><strong>Laijai</strong><span>เว็บบันทึกรายจ่ายที่อ่านข้อมูลจากสลิปธนาคารไทยได้</span></summary><p>รายละเอียดและภาพผลงาน</p></details>",
+      "css": ".ds-row{border-block:1px solid #e4e4e8;font:400 16px/1.7 'Noto Sans Thai',system-ui,sans-serif;color:#121214}.ds-row summary{display:grid;grid-template-columns:10.5rem 1fr;gap:16px;align-items:center;min-height:72px;cursor:pointer;list-style:none}.ds-row strong{font-size:18px;font-weight:600}.ds-row span{color:#5d5d66}.ds-row summary:hover strong{text-decoration:underline;text-underline-offset:6px}.ds-row summary:focus-visible{outline:3px solid #121214;outline-offset:-3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "เรซูเม่ที่กดเปิดดูงานได้",
+    "overview": "หน้าเว็บใช้ที่ว่างและตัวอักษรเป็นหลัก สีมาจากภาพผลงานเท่านั้น",
+    "keyCharacteristics": [
+      "คอลัมน์เดียวกว้าง 880px ไม่มีกล่องครอบเนื้อหา",
+      "ขาว เทา ดำ ไม่มีสีเน้น",
+      "ผลงานเป็นรายการ กดแล้วภาพเปิดออกใต้ชื่อ",
+      "ชื่อหรือปีอยู่ซ้าย รายละเอียดอยู่ขวา ตรงแนวเดียวกันทั้งหน้า"
+    ],
+    "rules": [
+      {
+        "name": "The Work Brings The Colour Rule",
+        "body": "สีบนหน้าเว็บมาจากภาพผลงาน เกียรติบัตร และโลโก้เทคโนโลยีเท่านั้น",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do วาง Donate Project เป็นแถวแรกและเปิดไว้",
+      "Do ใช้ที่ว่างแยกส่วน แทนกล่องหรือพื้นสี",
+      "Do เขียนชื่อ class เต็มในโค้ด เพราะ Tailwind ตัด class ที่ประกอบชื่อตอนรัน",
+      "Do ปิดการเคลื่อนไหวทั้งหมดเมื่อผู้ใช้ตั้ง `prefers-reduced-motion`"
+    ],
+    "donts": [
+      "Don't เพิ่มสีเน้น เงา หรือ gradient ที่มองเห็นเป็นสี ยกเว้นม่านสีพื้นบนภาพหลังส่วนแนะนำตัว",
+      "Don't ครอบเนื้อหาด้วยกล่องหรือการ์ด",
+      "Don't เพิ่มการเคลื่อนไหวอื่นนอกจากที่ระบุในหัวข้อ Motion"
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "69d96c2470ba29ce72b20307c549aa51a26bf70ee2fd5cfda7c3f7e1d758db5e"
+  }
+}

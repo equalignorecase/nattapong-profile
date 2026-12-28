@@ -1,0 +1,15 @@
+---
+import TechIcon from './TechIcon.astro';
+
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="tech-list">
+  {items.map((item) => (
+    <li><TechIcon name={item} size={22} />{item}</li>
+  ))}
+</ul>

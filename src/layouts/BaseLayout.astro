@@ -13,35 +13,33 @@ const {
   description = profileData.bio,
   showBackLink = false,
 } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, 'https://nattapong-profile.vercel.app').href;
 const links = [
-  { id: 'about', num: '01', label: 'แนะนำตัว' },
-  { id: 'skills', num: '02', label: 'ทักษะ' },
-  { id: 'education', num: '03', label: 'การศึกษา' },
-  { id: 'projects', num: '04', label: 'ผลงาน' },
-  { id: 'contact', num: '05', label: 'ติดต่อ' },
+  { id: 'projects', label: 'ผลงาน' },
+  { id: 'experience', label: 'ประวัติ' },
+  { id: 'awards', label: 'รางวัล' },
+  { id: 'contact', label: 'ติดต่อ' },
 ];
+const fontUrl = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap';
 ---
 <!doctype html>
-<html lang="th" class="dark">
+<html lang="th">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" />
-    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.setAttribute('media', 'all')" />
-    <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    </noscript>
+    <link href={fontUrl} rel="stylesheet" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={profileData.name} />
+    <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph / Facebook / LINE / Discord -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://nattapong-profile.vercel.app/" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://nattapong-profile.vercel.app/og-image.png" />
@@ -50,7 +48,7 @@ const links = [
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://nattapong-profile.vercel.app/" />
+    <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://nattapong-profile.vercel.app/og-image.png" />
@@ -86,73 +84,38 @@ const links = [
     })} />
     <script is:inline>
       try {
-        document.documentElement.classList.toggle('dark', localStorage.getItem('theme') !== 'light');
+        document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
       } catch {
-        document.documentElement.classList.add('dark');
+        // Light stays the default when browser storage is unavailable.
       }
     </script>
   </head>
   <body>
-    <div class="noise-texture" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">ข้ามไปเนื้อหา</a>
-    <div class="site-shell">
-      <header class="site-header mono-hairline-header">
-        <div class="header-zone-left">
-          <a href="/" class="wordmark mono-wordmark" aria-label="Nattapong Nakaom Home">
-            <span class="wordmark-main">NATTAPONG<span class="wordmark-dot" aria-hidden="true">.</span></span>
-          </a>
-        </div>
-
-        <div class="header-zone-center">
-          <nav class="desktop-nav mono-nav" aria-label="เมนูหลัก">
-            {showBackLink ? (
-              <a href="/" class="back-link"><Icon name="arrow-left" />กลับหน้าแรก</a>
-            ) : (
-              links.map(link => (
-                <a href={`#${link.id}`}>
-                  <span class="nav-num font-mono">{link.num}</span>
-                  <span class="nav-label">{link.label}</span>
-                </a>
-              ))
-            )}
+    <div class="site">
+      <header class="site-header">
+        <a href="/" class="wordmark">Nattapong Nakaom</a>
+        {showBackLink ? (
+          <a href="/#projects" class="back-link"><Icon name="arrow-left" /><span>ผลงาน<span class="back-more">ทั้งหมด</span></span></a>
+        ) : (
+          <nav class="desktop-nav" aria-label="เมนูหลัก">
+            {links.map((link) => <a href={`#${link.id}`}>{link.label}</a>)}
           </nav>
-        </div>
-
-        <div class="header-zone-right">
-          <ThemeToggle />
+        )}
+        <ThemeToggle />
+        {!showBackLink && (
           <details class="mobile-menu">
-            <summary aria-label="เมนูหลัก"><Icon name="menu" /><span>เมนู</span></summary>
+            <summary><Icon name="menu" />เมนู</summary>
             <nav aria-label="เมนูมือถือ">
-              {showBackLink && <a href="/">กลับหน้าแรก</a>}
-              {links.map(link => (
-                <a href={`${showBackLink ? '/' : ''}#${link.id}`}>
-                  <span class="mobile-nav-num font-mono">{link.num}</span>
-                  <span>{link.label}</span>
-                </a>
-              ))}
+              {links.map((link) => <a href={`#${link.id}`}>{link.label}</a>)}
             </nav>
           </details>
-        </div>
+        )}
       </header>
       <main id="main-content" tabindex="-1"><slot /></main>
-      <footer class="site-footer">
-        <span>© {new Date().getFullYear()} {profileData.name}</span>
-        <span class="footer-stack">Astro / TypeScript / Tailwind CSS</span>
-      </footer>
-      <button
-        type="button"
-        id="back-to-top"
-        class="back-to-top-btn"
-        aria-label="ย้อนกลับขึ้นด้านบน"
-        title="ย้อนกลับขึ้นด้านบน"
-      >
-        <Icon name="arrow-up" />
-      </button>
+      <footer class="site-footer">© {new Date().getFullYear()} {profileData.name}</footer>
     </div>
     <script>
-      import { initPageEffects } from '../scripts/page-effects.js';
-
-      initPageEffects();
       const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
       menu?.addEventListener('click', (event) => {
         if ((event.target as Element).closest('a')) menu.open = false;
@@ -164,20 +127,8 @@ const links = [
         }
       });
       document.addEventListener('click', (event) => {
-        if (menu?.open && !menu.contains(event.target as Node)) {
-          menu.open = false;
-        }
+        if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
       });
-
-      const backToTopBtn = document.getElementById('back-to-top');
-      if (backToTopBtn) {
-        window.addEventListener('scroll', () => {
-          backToTopBtn.classList.toggle('is-visible', window.scrollY > 350);
-        }, { passive: true });
-        backToTopBtn.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
     </script>
   </body>
 </html>
